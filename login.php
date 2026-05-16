@@ -2,11 +2,6 @@
 session_start();
 include 'config.php';
 
-if(isset($_SESSION['user_logged_in'])){
-    header("Location: past_order.php");
-    exit();
-}
-
 $error = "";
 
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
@@ -24,7 +19,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $_SESSION['user_email'] = $user['email'];
         $_SESSION['user_name'] = $user['name'];
 
-        header("Location: past_order.php");
+        header("Location: index.php");
         exit();
     } else {
         $error = "Invalid Email or Password";
@@ -47,8 +42,16 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         <h2 class="logo">☕ CoffeeTools</h2>
         <ul class="nav-menu">
             <li><a href="index.php">Home</a></li>
-            <li><a href="logout.php">logout</a></li>
-
+            <li><a href="index.php#products">Products</a></li>
+            <li><a href="contact.php">Contact</a></li>
+            <li><a href="past_order.php">My Purchases</a></li>
+            <li><a href="help.php">Help</a></li>
+            <li><a href="cart.php">🛒 <span class="badge"><?php echo isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0; ?></span></a></li>
+            <?php if(isset($_SESSION['user_logged_in']) && $_SESSION['user_logged_in'] === true): ?>
+                <li><a href="logout.php" style="color: #e74c3c; font-weight: bold;">Logout</a></li>
+            <?php else: ?>
+                <li><a href="login.php" style="font-weight: bold;">Login</a></li>
+            <?php endif; ?>
         </ul>
     </nav>
 </header>
@@ -71,8 +74,8 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
             <button type="submit" class="login-submit-btn">Login</button>
         </form>
         <p style="margin-top: 20px; font-size: 14px; color: #555;">
-    Don't have an account? <a href="register.php" style="color: #3b141c; font-weight: bold; text-decoration: none;">Register here</a>
-</p>
+            Don't have an account? <a href="register.php" style="color: #3b141c; font-weight: bold; text-decoration: none;">Register here</a>
+        </p>
     </div>
 </section>
 
